@@ -1,0 +1,7 @@
+{
+    "resource_pack_name": "pack.name",
+    "texture_name": "atlas.terrain",
+    "padding": 0,
+    "num_mip_levels": 4,
+    "texture_data": {}
+}
