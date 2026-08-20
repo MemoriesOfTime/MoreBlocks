@@ -1,6 +1,7 @@
 package moreblocks;
 
 import cn.nukkit.Server;
+import cn.nukkit.block.Block;
 import cn.nukkit.block.custom.CustomBlockDefinition;
 import cn.nukkit.block.custom.CustomBlockManager;
 import cn.nukkit.block.custom.container.BlockContainerFactory;
@@ -8,8 +9,11 @@ import cn.nukkit.block.custom.container.CustomBlock;
 import cn.nukkit.block.custom.container.data.*;
 import cn.nukkit.block.custom.properties.*;
 import cn.nukkit.inventory.CraftingManager;
+import cn.nukkit.inventory.Recipe;
 import cn.nukkit.inventory.ShapelessRecipe;
+import cn.nukkit.inventory.StonecutterRecipe;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemBlock;
 import cn.nukkit.math.Vector3f;
 import cn.nukkit.network.protocol.types.inventory.creative.CreativeItemCategory;
 import cn.nukkit.plugin.PluginBase;
@@ -245,16 +249,17 @@ public class MoreBlocksPlugin extends PluginBase {
 
     /**
      * 构建 Molang 条件表达式
-     * 例如: "q.block_property('minecraft:cardinal_direction') == 'north'"
+     * 例如: "q.block_state('minecraft:cardinal_direction') == 'north'"
+     * 注意: palette 的 molangVersion=9 语义下 block_property 已改名 block_state（1.20.10 起生效）
      */
     private String buildCondition(MoreBlocksData.TransformDef t, MoreBlocksData.BlockDef def) {
         List<String> conditions = new ArrayList<>();
 
         if (def.hasCardinal && t.cardinal != null && !t.cardinal.isBlank()) {
-            conditions.add("q.block_property('minecraft:cardinal_direction') == '" + t.cardinal + "'");
+            conditions.add("q.block_state('minecraft:cardinal_direction') == '" + t.cardinal + "'");
         }
         if (def.hasVerticalHalf && t.verticalHalf != null && !t.verticalHalf.isBlank()) {
-            conditions.add("q.block_property('minecraft:vertical_half') == '" + t.verticalHalf + "'");
+            conditions.add("q.block_state('minecraft:vertical_half') == '" + t.verticalHalf + "'");
         }
 
         if (conditions.isEmpty()) {
@@ -278,13 +283,18 @@ public class MoreBlocksPlugin extends PluginBase {
 
     /**
      * 注册配方
+     *
+     * 单材料 → 多输出的配方必须走切石机：基岩版工作台对材料完全相同的一组无序配方
+     * 只能靠输出 tab 区分，首次合成消耗材料后客户端会重置选中 tab，再次点击就会
+     * 合成出"随机"的另一个方块。切石机 UI 始终保持玩家选中的输出，连点结果确定。
      */
     private void registerRecipes() {
         CraftingManager craftingManager = Server.getInstance().getCraftingManager();
-        int count = 0;
+        int stonecutterCount = 0;
+        int craftingCount = 0;
 
         for (MoreBlocksData.RecipeDef def : data.recipes) {
-            if (def == null || def.result == null || def.result.item == null) {
+            if (def == null || def.result == null || def.result.item == null || def.ingredients == null) {
                 continue;
             }
 
@@ -296,7 +306,7 @@ public class MoreBlocksPlugin extends PluginBase {
                     continue;
                 }
 
-                // 获取输入材料
+                // 获取输入材料（保留数量，不展开）
                 List<Item> ingredients = new ArrayList<>();
                 boolean valid = true;
                 for (MoreBlocksData.RecipeIngredient ing : def.ingredients) {
@@ -306,31 +316,47 @@ public class MoreBlocksPlugin extends PluginBase {
                         valid = false;
                         break;
                     }
-                    // 添加 count 份
-                    for (int i = 1; i < ing.count; i++) {
-                        ingredients.add(ingredient.clone());
-                    }
                     ingredients.add(ingredient);
                 }
 
                 if (!valid) continue;
 
-                // 注册为无序配方
-                ShapelessRecipe recipe = new ShapelessRecipe(
-                    def.id,
-                    1,  // priority
-                    output,
-                    ingredients
-                );
+                Recipe recipe;
+                if ("stonecutter".equals(def.type) && ingredients.size() == 1) {
+                    recipe = new StonecutterRecipe(
+                        def.id,
+                        1,  // priority
+                        output,
+                        ingredients.get(0)
+                    );
+                    stonecutterCount++;
+                } else {
+                    // 工作台无序配方：ShapelessRecipe 要求每个材料的每一份作为独立条目
+                    List<Item> expanded = new ArrayList<>();
+                    for (Item ingredient : ingredients) {
+                        for (int i = 0; i < ingredient.getCount(); i++) {
+                            Item each = ingredient.clone();
+                            each.setCount(1);
+                            expanded.add(each);
+                        }
+                    }
+                    recipe = new ShapelessRecipe(
+                        def.id,
+                        1,  // priority
+                        output,
+                        expanded
+                    );
+                    craftingCount++;
+                }
                 craftingManager.registerRecipe(recipe);
-                count++;
 
             } catch (Exception e) {
                 getLogger().error("Failed to register recipe: " + def.id, e);
             }
         }
 
-        getLogger().info("Registered " + count + " recipes.");
+        getLogger().info("Recipe registration complete: " + stonecutterCount
+            + " stonecutter, " + craftingCount + " crafting.");
     }
 
     /**
@@ -346,6 +372,11 @@ public class MoreBlocksPlugin extends PluginBase {
                 itemStr = identifier + ":" + data;
             }
             Item item = Item.fromString(itemStr);
+            if (item == null || item.isNull()) {
+                // 标识符中间带点号（如 planks.oak_arch）不匹配 fromString 的解析正则，
+                // 改为直接查自定义方块注册表取物品
+                item = getCustomBlockItem(identifier);
+            }
             if (item != null && !item.isNull()) {
                 item.setCount(Math.max(1, count));
                 return item;
@@ -355,5 +386,25 @@ public class MoreBlocksPlugin extends PluginBase {
         }
 
         return null;
+    }
+
+    /**
+     * 通过方块注册表获取自定义方块的物品形式
+     */
+    private Item getCustomBlockItem(String identifier) {
+        try {
+            CustomBlockManager manager = CustomBlockManager.get();
+            int blockId = manager.getBlockId(identifier);
+            if (blockId == -1) {
+                return null;
+            }
+            Block block = manager.getBlock(blockId, 0);
+            if (block == null || block.getId() != blockId) {
+                return null;
+            }
+            return new ItemBlock(block, 0, 1);
+        } catch (Exception e) {
+            return null;
+        }
     }
 }

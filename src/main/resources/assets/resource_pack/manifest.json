@@ -4,25 +4,27 @@
         "name": "pack.name",
         "description": "pack.description",
         "uuid": "b26a4d4c-afdf-4690-88f8-931846312678",
-        "pack_scope": "world",
-        "version": [1, 0, 0],
-        "min_engine_version": [1, 21, 80]
+        "version": [
+            1,
+            1,
+            0
+        ],
+        "min_engine_version": [
+            1,
+            21,
+            0
+        ]
     },
     "modules": [
         {
             "description": "pack.description",
             "type": "resources",
             "uuid": "319302e2-909e-43f2-a372-748e5102db38",
-            "version": [1, 0, 0]
+            "version": [
+                1,
+                1,
+                0
+            ]
         }
-    ],
-    "dependencies": [
-        {
-            "uuid": "752188da-4d87-4ba5-9cdd-629131e914db",
-            "version": [1, 0, 0]
-        }
-    ],
-    "metadata": {
-        "product_type": "addon"
-    }
+    ]
 }

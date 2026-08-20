@@ -1,7 +1,149 @@
 {
-    "resource_pack_name": "pack.name",
+    "resource_pack_name": "vanilla",
     "texture_name": "atlas.terrain",
-    "padding": 0,
+    "padding": 8,
     "num_mip_levels": 4,
-    "texture_data": {}
+    "texture_data": {
+        "acacia_planks": {
+            "textures": "textures/blocks/planks_acacia"
+        },
+        "bamboo_planks": {
+            "textures": "textures/blocks/bamboo_planks"
+        },
+        "birch_planks": {
+            "textures": "textures/blocks/planks_birch"
+        },
+        "black_concrete": {
+            "textures": "textures/blocks/concrete_black"
+        },
+        "blue_concrete": {
+            "textures": "textures/blocks/concrete_blue"
+        },
+        "brick": {
+            "textures": "textures/blocks/brick"
+        },
+        "brown_concrete": {
+            "textures": "textures/blocks/concrete_brown"
+        },
+        "cherry_planks": {
+            "textures": "textures/blocks/cherry_planks"
+        },
+        "cobblestone": {
+            "textures": "textures/blocks/cobblestone"
+        },
+        "cobblestone_mossy": {
+            "textures": "textures/blocks/cobblestone_mossy"
+        },
+        "crimson_planks": {
+            "textures": "textures/blocks/huge_fungus/crimson_planks"
+        },
+        "cyan_concrete": {
+            "textures": "textures/blocks/concrete_cyan"
+        },
+        "dark_oak_planks": {
+            "textures": "textures/blocks/planks_big_oak"
+        },
+        "deepslate_bricks": {
+            "textures": "textures/blocks/deepslate/deepslate_bricks"
+        },
+        "deepslate_tiles": {
+            "textures": "textures/blocks/deepslate/deepslate_tiles"
+        },
+        "end_bricks": {
+            "textures": "textures/blocks/end_bricks"
+        },
+        "gray_concrete": {
+            "textures": "textures/blocks/concrete_gray"
+        },
+        "green_concrete": {
+            "textures": "textures/blocks/concrete_green"
+        },
+        "jungle_planks": {
+            "textures": "textures/blocks/planks_jungle"
+        },
+        "light_blue_concrete": {
+            "textures": "textures/blocks/concrete_light_blue"
+        },
+        "light_gray_concrete": {
+            "textures": "textures/blocks/concrete_silver"
+        },
+        "lime_concrete": {
+            "textures": "textures/blocks/concrete_lime"
+        },
+        "magenta_concrete": {
+            "textures": "textures/blocks/concrete_magenta"
+        },
+        "mangrove_planks": {
+            "textures": "textures/blocks/mangrove_planks"
+        },
+        "mb_prismarine": {
+            "textures": "textures/blocks/prismarine_rough"
+        },
+        "mb_purpur": {
+            "textures": "textures/blocks/purpur_block"
+        },
+        "mb_smooth_red_sandstone": {
+            "textures": "textures/blocks/red_sandstone_top"
+        },
+        "mb_smooth_sandstone": {
+            "textures": "textures/blocks/sandstone_top"
+        },
+        "mb_stone": {
+            "textures": "textures/blocks/stone"
+        },
+        "mb_stonebrick": {
+            "textures": "textures/blocks/stonebrick"
+        },
+        "mossy_stone_bricks": {
+            "textures": "textures/blocks/stonebrick_mossy"
+        },
+        "mud_bricks": {
+            "textures": "textures/blocks/mud_bricks"
+        },
+        "nether_brick": {
+            "textures": "textures/blocks/nether_brick"
+        },
+        "oak_planks": {
+            "textures": "textures/blocks/planks_oak"
+        },
+        "orange_concrete": {
+            "textures": "textures/blocks/concrete_orange"
+        },
+        "pale_oak_planks": {
+            "textures": "textures/blocks/pale_oak_planks"
+        },
+        "pink_concrete": {
+            "textures": "textures/blocks/concrete_pink"
+        },
+        "polished_blackstone_bricks": {
+            "textures": "textures/blocks/polished_blackstone_bricks"
+        },
+        "purple_concrete": {
+            "textures": "textures/blocks/concrete_purple"
+        },
+        "red_concrete": {
+            "textures": "textures/blocks/concrete_red"
+        },
+        "red_nether_brick": {
+            "textures": "textures/blocks/red_nether_brick"
+        },
+        "resin_bricks": {
+            "textures": "textures/blocks/resin_bricks"
+        },
+        "spruce_planks": {
+            "textures": "textures/blocks/planks_spruce"
+        },
+        "tuff_bricks": {
+            "textures": "textures/blocks/tuff_bricks"
+        },
+        "warped_planks": {
+            "textures": "textures/blocks/huge_fungus/warped_planks"
+        },
+        "white_concrete": {
+            "textures": "textures/blocks/concrete_white"
+        },
+        "yellow_concrete": {
+            "textures": "textures/blocks/concrete_yellow"
+        }
+    }
 }

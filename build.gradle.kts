@@ -3,12 +3,12 @@ plugins {
 }
 
 group = "moreblocks"
-version = "0.1.0"
+version = "0.1.1"
 
 // 是否自动复制到服务器插件目录（可通过命令行参数 -PautoCopy=true 启用）
 val autoCopy = project.findProperty("autoCopy")?.toString()?.toBoolean() ?: false
 val serverPluginsDir = project.findProperty("serverPluginsDir")?.toString()
-    ?: "D:\\Minecraft_Server_Test\\Nukkit-MOT\\plugins"
+    ?: "/Users/lt_name/minecraft_test/nukkit-mot/plugins"
 
 java {
     toolchain {
@@ -18,14 +18,13 @@ java {
 
 repositories {
     mavenCentral()
-//    maven("https://repo.lanink.cn/repository/maven-public/")
+    maven("https://repo.lanink.cn/repository/maven-public/")
     mavenLocal()
 }
 
 dependencies {
-    // 临时使用本地 Nukkit-MOT JAR
-    compileOnly(files("D:/nukkit_plugin_dev/Nukkit-MOT/target/Nukkit-MOT-SNAPSHOT.jar"))
-    compileOnly("org.jetbrains:annotations:24.1.0")
+    compileOnly("cn.nukkit:Nukkit:MOT-SNAPSHOT")
+    compileOnly("org.jetbrains:annotations:26.0.2")
 }
 
 tasks.jar {

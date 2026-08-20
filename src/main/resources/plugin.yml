@@ -1,5 +1,5 @@
 name: MoreBlocks
-version: 0.1.0
+version: 0.1.1
 main: moreblocks.MoreBlocksPlugin
 api: ["1.0.0"]
 description: Adds 714 custom block variants (MultiBlock)

@@ -5,10 +5,10 @@
 [English Version / 英文版本](../README.md)
 
 **MoreBlocksNukkit** 是从 **MoreBlocksAllay** 移植而来的 Nukkit-MOT 服务器插件，
-添加了 714 种新的方块变体。这是为 Nukkit-MOT 服务器平台改编的版本。
+添加了 2023 种新的方块变体。这是为 Nukkit-MOT 服务器平台改编的版本。
 
 ## 功能特性
-- 714 种自定义方块变体
+- 2023 种自定义方块变体（17 种形状 × 119 种材质，覆盖至 MC 1.21.124 的全部原版建筑材料）
 - 方向 + 垂直半模型变换
 - 切石机配方
 - 创造模式下的“建筑”分类
@@ -30,7 +30,12 @@
 ./gradlew build
 ```
 
-2) 将 `build/libs/MoreBlocks-0.1.0.jar` 复制到服务器的 `plugins` 目录。
+2) 将 `build/libs/MoreBlocks-0.1.1.jar` 复制到服务器的 `plugins` 目录。
+无需手动配置资源包：Nukkit-MOT 会自动将插件内置的 `assets/resource_pack/`
+（方块几何模型 + 贴图映射）作为资源包下发给客户端。
+
+> 注意：修改 `assets/resource_pack/` 内任何文件后，需要提升 `manifest.json` 中的
+> 资源包版本号，否则客户端会继续使用缓存的旧资源包。
 
 ### 构建选项
 ```bash
@@ -67,7 +72,7 @@ src/main/resources/
 ```
 
 ## 原始项目
-该项目是从 [MoreBlocksAllay](../MoreBlocksAllay)（Allay 服务器版本）移植而来。
+该项目是从 [MoreBlocksAllay](https://github.com/ClexaGod/MoreBlocksAllay)（Allay 服务器版本）移植而来。
 
 ## 许可证
 该项目根据 `LICENSE` 中的条款进行许可。

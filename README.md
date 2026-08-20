@@ -5,10 +5,10 @@
 [中文版本 / Chinese Version](docs/README_zh.md)
 
 **MoreBlocksNukkit** is a Nukkit-MOT server plugin ported from **MoreBlocksAllay**,
-adding 714 new block variants. This is an adaptation for the Nukkit-MOT server platform.
+adding 2023 new block variants. This is an adaptation for the Nukkit-MOT server platform.
 
 ## Features
-- 714 custom block variants
+- 2023 custom block variants (17 shapes × 119 materials, covering all vanilla building materials up to MC 1.21.124)
 - Direction + vertical half model transformations
 - Stonecutter recipes
 - Creative groups under Construction
@@ -30,7 +30,13 @@ adding 714 new block variants. This is an adaptation for the Nukkit-MOT server p
 ./gradlew build
 ```
 
-2) Copy the jar from `build/libs/MoreBlocks-0.1.0.jar` to your server's `plugins` directory.
+2) Copy the jar from `build/libs/MoreBlocks-0.1.1.jar` to your server's `plugins`
+directory. No manual resource pack setup is needed: Nukkit-MOT automatically
+serves the embedded `assets/resource_pack/` (block geometry + texture mappings)
+to clients as a resource pack.
+
+> Note: after changing anything inside `assets/resource_pack/`, bump the pack
+> version in `manifest.json`, otherwise clients keep using the cached old pack.
 
 ### Build Options
 ```bash
@@ -67,7 +73,7 @@ src/main/resources/
 ```
 
 ## Original Project
-This project is ported from [MoreBlocksAllay](../MoreBlocksAllay), the Allay server version.
+This project is ported from [MoreBlocksAllay](https://github.com/ClexaGod/MoreBlocksAllay), the Allay server version.
 
 ## License
 This project is licensed under the terms in `LICENSE`.
